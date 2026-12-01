@@ -9,7 +9,7 @@
 | Builder | `pstack-code`, or `pstack-judgment` for a hard change | the plan, the `pstack-code` delegate's diff, one `pstack-panel-1` review before the push, gates, evidence, the PR, the first Copilot request when the repo has no approver | PR open |
 | Watcher | `pstack-watch` | `watch-pr`, re-arms on noise, CI log reading and classification, one flake rerun | a verdict that needs a decision |
 | Triager | `pstack-code` | each review thread checked against the code | a proposal per thread |
-| Fixer | `pstack-code`, or `pstack-judgment` for a sensitive area or a second identical CI failure | the decided fixes, replies, resolutions, re-request | push done and threads verified |
+| Fixer | `pstack-code`, or `pstack-judgment` for a sensitive area or a second identical CI failure | the decided fixes, replies, resolutions, the Copilot re-request when the repo has no approver | push done and threads verified |
 
 **Every phase agent ends with this status report and nothing else.** Fifteen lines at most. Paste the block into each brief.
 
@@ -18,7 +18,7 @@ phase: build | watch | triage | fix
 pr: <url>   head: <sha7>   elapsed: <min> (eta <min>)
 verdict: <READY | BLOCKER exit N | DONE>
 ci: <passed>/<total>; failing: <check> <flake|stale-base|diff> <run url>
-copilot: <reviewed sha7 | pending | absent>   approver: <APPROVE | CHANGES | DEFERRED | FAILED <status line> | pending | absent>
+copilot: <reviewed sha7 | pending | absent | n/a, approver>   approver: <APPROVE | CHANGES | DEFERRED | FAILED <status line> | pending | absent>
 thread: <id> <url> <path:line> <fix|dismiss|sensitive> <claim in one line> <resolved yes/no>
 evidence: <markdown links already in the PR body>
 counts: <watch-pr --status-only "ship" entry: startedAt, copilotReviews, approverRuns, ciFixes>
@@ -62,7 +62,7 @@ For two or more tickets at once. The root coordinates owners and never runs phas
 1. **Intake every ticket first.** Run the checker on all of them with `--expect=<h>` from each ticket's newest `Intake complete ... sha256=<h>` comment, as in step 0. A missing stamp or a mismatch means that ticket needs intake again. Run `skill://ticket-intake` for each one that is not ready, and put each round's frontier for all tickets into one `ask`, with every question tagged by its ticket key. After this step no owner asks the human anything.
 2. **Separate the work.** Map which files each ticket will touch from its scope. Tickets that touch the same component go to one owner in sequence. Every other ticket gets its own owner, worktree, and branch off the base.
 3. **One owner per ticket.** Spawn a `poteto-agent` per ticket that runs steps 1 to 7 as the coordinator of its own PR. Keep at most 4 owners live, since each owner keeps one phase agent running and `task.maxConcurrency` defaults to 8. Queue the rest, and start the next owner when one finishes. The chain root, owner, Builder, `pstack-code` is three levels deep, and `task.maxRecursionDepth` defaults to 2, which strips the `task` tool from the Builder. Check `task.maxRecursionDepth` is 3 or more before spawning owners, and report it to the human when it is not.
-4. **Keep a ledger, not a context.** Each owner returns the status report at the end and on a stop. Keep one row per ticket with the PR, head, verdict, Copilot rounds, approver result, elapsed, and blocker. After a restart, rebuild every row from GitHub: `gh pr list --author @me --state open --json number,headRefName` finds the PRs, and `watch-pr --pr <n> --status-only --approver-command "<command>"` gives each one's counts and `startedAt`. Owners re-run `watch-pr eta` before each arm, because ten PRs at once queue on the same CI runners and the Copilot reviewer.
+4. **Keep a ledger, not a context.** Each owner returns the status report at the end and on a stop. Keep one row per ticket with the PR, head, verdict, reviewer and its rounds, elapsed, and blocker. After a restart, rebuild every row from GitHub: `gh pr list --author @me --state open --json number,headRefName` finds the PRs, and `watch-pr --pr <n> --status-only --approver-command "<command>"` gives each one's counts and `startedAt`. Owners re-run `watch-pr eta` before each arm, because ten PRs at once queue on the same CI runners and reviewers.
 5. **End merge-ready.** Every PR stops at step 6. Landing them is `playbooks/shipping.md` or `playbooks/autopilot-full.md`.
 
 **Reply:** the PR link. The intake checker result and whether intake ran. The final state of CI and of the run's reviewer, the approver or Copilot. Each thread with its URL, fixed or dismissed with the reason, and its resolved state read from GitHub. Each approver finding and where on the PR it was answered. The evidence links in the PR body and the head SHA they were captured against. The counts against the caps, and elapsed time against the `eta` estimate. Each principle whose leaf you read this run and that changed a decision, and the decision. Anything that stopped the loop and needs the human. For many tickets, the ledger as a table.
