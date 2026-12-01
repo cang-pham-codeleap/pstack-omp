@@ -29,7 +29,7 @@ phase: watch
 pr: <url>   head: <sha7>   elapsed: <min> (eta <min>)
 verdict: <READY | BLOCKER exit N | TIMEOUT | REVIEW_TIMEOUT | REVIEW_FAILED>
 ci: <passed>/<total>; failing: <check> <flake|stale-base|diff> <run url>
-copilot: <reviewed sha7 | pending | absent>   approver: <APPROVE | CHANGES | DEFERRED | FAILED <status line> | pending | absent>
+copilot: <reviewed sha7 | pending | absent | n/a, approver>   approver: <APPROVE | CHANGES | DEFERRED | FAILED <status line> | pending | absent>
 thread: <id> <url> <path:line> <claim in one line>
 counts: <the "ship" entry of the verdict: startedAt, copilotReviews, approverRuns, ciFixes>
 next: <one line>

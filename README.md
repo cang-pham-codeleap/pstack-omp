@@ -79,7 +79,7 @@ morning.
 | [authoring a skill](./skills/poteto-mode/playbooks/authoring-a-skill.md) | writing or editing a SKILL.md. |
 | [eval](./skills/poteto-mode/playbooks/eval.md) | test how a skill or prompt change affects agent behavior, blinded. |
 | [babysit](./skills/poteto-mode/playbooks/babysit.md) | drive a pr or a stack to merge-ready: conflicts, review threads, ci. |
-| [ship to green](./skills/poteto-mode/playbooks/ship-to-green.md) | open a pr and carry it through ci, copilot review, and the repo's approving review with no human gate in the loop. stops before the merge. |
+| [ship to green](./skills/poteto-mode/playbooks/ship-to-green.md) | open a pr and carry it through ci and one reviewer (the repo's approving `/review` when it has one, else copilot) with no human gate in the loop. stops before the merge. |
 | [shipping](./skills/poteto-mode/playbooks/shipping.md) | independently verify a green stack, then land the contiguous verified run bottom-up through github by default or origin when available. |
 | [autonomous run](./skills/poteto-mode/playbooks/autonomous-run.md) | drive a long task to completion without stopping. |
 | [orchestrate](./skills/poteto-mode/playbooks/orchestrate.md) | a standing project handed to one coordinator chat: multi-day, many stacked prs, fleets of subagents. |
