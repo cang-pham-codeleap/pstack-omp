@@ -25,7 +25,7 @@ Run:
 
 [`/skill:setup-pstack`](../../skills/setup-pstack/SKILL.md) detects the models you have access to, asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. Answer the questions. It writes the eight `pstack-*` entries into `~/.omp/agent/config.yml`: a `modelRoles` key holding each role's model, and a `task.agentModelOverrides` entry pointing the role agent at it. Both are what every pstack skill reads.
 
-The defaults run at `xhigh` reasoning, the same as the `large` budget. `unlimited` lifts each model to its highest tier, up to `max`. Opus goes to `max`. Grok tops out at `xhigh`, so it stays there. `medium` and `small` lower the reasoning and spend fewer tokens.
+The defaults are the same as the `large` budget: every role except `pstack-watch` at `xhigh` reasoning. No role runs above `xhigh`. `medium` lowers each role one level and `small` lowers it two, and both spend fewer tokens.
 
 You only override what you care about. A role with no key in the config inherits your parent chat model. To change a role later, edit its key, or just run `/skill:setup-pstack` again.
 
@@ -64,7 +64,7 @@ Pick something real but small, and describe it the way you'd describe it to a co
 /skill:poteto-mode add a --json flag to this command. text output stays byte-identical. verify both.
 ```
 
-Watch the todo list. Its first items are the matched playbook's steps copied in, the Feature playbook for this prompt. If `/skill:poteto-mode` skips a step, the step stays in the list with `skip: <reason>`, so you can see what it chose not to do.
+Watch the todo list. Its first items are the matched playbook's steps copied in, the Feature playbook for this prompt.
 
 From here you can type normal follow-ups.
 

@@ -1,6 +1,6 @@
 ---
 name: pstack-tooling
-description: pstack tooling reviewer. Serves the reflect tooling lens over an agent session's transcripts. Its Claude Code model is the `model` field in this file; edit it to change the role.
+description: pstack tooling reviewer. Serves work that wants a second model family's view. Its Claude Code model is the `model` field in this file; edit it to change the role.
 model: sonnet
 effort: medium
 ---

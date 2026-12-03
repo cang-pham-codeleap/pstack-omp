@@ -36,9 +36,8 @@ Ask (a), (b), (c), (d), and (e) together in one `ask` call, as one batch, so the
 - `this project only — write .omp/config.yml` (recommended: leaves every other project's settings alone)
 - `every project on this machine — write ~/.omp/agent/config.yml`
 
-**(b) Ask for a budget.** Offer these four options with these exact labels, and name the current budget when the config records one. With no recorded budget, say that `large` matches the defaults.
+**(b) Ask for a budget.** Offer these three options with these exact labels, and name the current budget when the config records one. With no recorded budget, say that `large` matches the defaults. A recorded `unlimited` budget from an older setup becomes `large`.
 
-- `unlimited — max reasoning`
 - `large — xhigh reasoning`
 - `medium — high reasoning`
 - `small — medium reasoning`
@@ -63,7 +62,7 @@ Global lessons, such as standing preferences, always stay in `~/.pstack/` on thi
 
 An answer may also name a model or a trigger word, for example "copilot, gpt-5.6-luna, /ai-review". Step 7 passes those as `--model` and `--command`. When `detect` listed `conflicts`, another workflow already answers that trigger. Name those files in the question and make `no` or a different trigger the default, because two reviewers on one trigger approve twice.
 
-**(f) Apply it.** `unlimited`, `large`, `medium`, and `small` set the effort on every real selector to `max`, `xhigh`, `high`, or `medium`, panel entries included. `pstack-watch` is the exception: it always takes the account's cheapest fast model that can run shell (haiku-class) at `medium`, whatever the budget, because it mostly waits on a script. The ladder is `off` < `minimal` < `low` < `medium` < `high` < `xhigh` < `max`. When the target level is not in that model's detected `thinking` array, take the highest detected level at or below the target. Never invent a level, and probe whatever you choose as step 1 describes. On a re-run, keep any role you changed by family.
+**(f) Apply it.** `large`, `medium`, and `small` set the effort on every real selector to `xhigh`, `high`, or `medium`, panel entries included. No role runs above `xhigh`. `pstack-watch` is the exception: it always takes the account's cheapest fast model that can run shell (haiku-class) at `medium`, whatever the budget, because it mostly waits on a script. The ladder is `off` < `minimal` < `low` < `medium` < `high` < `xhigh` < `max`. When the target level is not in that model's detected `thinking` array, take the highest detected level at or below the target. Never invent a level, and probe whatever you choose as step 1 describes. On a re-run, keep any role you changed by family.
 
 **(g) Show the roles and confirm.** Show every role with its selector, marking any selector step 1 did not confirm as needing a choice. Ask whether to accept as-is or change specific roles, offering the detected selectors as the options. Prefer `ask` over free text. `pstack-panel-1` through `pstack-panel-4` are four independent roles and one `pstack-panel-<n>` agent runs per configured panel entry, so their values set how many models a review panel actually spans. Give them four different families when the account carries four. Collapsing them to fewer weakens the panel, so say so rather than letting it happen silently.
 
@@ -119,10 +118,10 @@ With no override entry and no `modelRoles` key, a pstack worker runs on the sess
 
 Role intents:
 
-- `pstack-code`: your fastest strong code model. Serves feature, refactoring, bug-fix, perf-issue, and hillclimb work, swarm workers, how-explorers, and why-investigators.
-- `pstack-judgment`: your strongest reasoning model. Serves judgment and prose, the hardest tasks, how-explainers, why-synthesizers, the reflect judgment, divergent, and synthesizer passes, and arena cross-judges.
-- `pstack-tooling`: a strong model from a different family than judgment. Serves the reflect tooling lens, where a second family sees different problems.
-- `pstack-panel-1` … `pstack-panel-4`: review-panel seats. Serve arena runners, architect runners, and interrogate reviewers, one agent per entry.
+- `pstack-code`: your fastest strong code model. Serves feature, refactoring, bug-fix, perf-issue, and hillclimb work, swarm workers, and recall investigators.
+- `pstack-judgment`: your strongest reasoning model. Serves judgment and prose, the hardest tasks, the how explain pass, and arena cross-judges.
+- `pstack-tooling`: a strong model from a different family than judgment. Serves work that wants a second family's view, where it sees different problems.
+- `pstack-panel-1` … `pstack-panel-4`: review-panel seats. Serve arena runners and interrogate reviewers, one agent per entry.
 - `pstack-watch`: your cheapest fast model that can run shell (haiku-class), at `medium` (or `low`) thinking regardless of budget. Serves the PR watcher: it runs the watch script, reads CI logs, and returns short status reports.
 
 A project's `.omp/config.yml` model roles override the global ones inside that project, so a repo can pin its own pstack models; step 3(a) is what picks which file this skill writes. The `/model` command's Roles view always writes the global keys, by hand.

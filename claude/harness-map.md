@@ -5,7 +5,7 @@ pstack is installed as a Claude Code plugin. Its skills are written for omp (oh-
 ## Skills and files
 - `/skill:<name>` → `/pstack:<name>` (user-typed command).
 - `skill://<name>` → Read `{{PSTACK_ROOT}}/skills/<name>/SKILL.md`. Use Read, not the Skill tool: most pstack skills set `disable-model-invocation`.
-- `skill://<name>/<path>` → `{{PSTACK_ROOT}}/skills/<name>/<path>`, e.g. `bun {{PSTACK_ROOT}}/skills/poteto-mode/scripts/watch-pr/cli.ts`, `node {{PSTACK_ROOT}}/skills/poteto-mode/scripts/check-plan.mjs <plan.md>`.
+- `skill://<name>/<path>` → `{{PSTACK_ROOT}}/skills/<name>/<path>`, e.g. `bun {{PSTACK_ROOT}}/skills/poteto-mode/scripts/watch-pr/cli.ts`.
 - Relative paths inside a skill (`playbooks/x.md`, `references/y.md`) resolve from that skill's directory under `{{PSTACK_ROOT}}/skills/`.
 
 ## Tools
@@ -26,9 +26,9 @@ pstack is installed as a Claude Code plugin. Its skills are written for omp (oh-
 
 ## Sub sessions (Claude Code desktop only)
 Applies only when this session has `mcp__ccd_session__start_session` (loaded or deferred; load it with ToolSearch). Without it, every `task` stays `Agent` and the S rows below pick that `Agent`'s `model`.
-- These spawns become linked sub sessions: the Ship to green batch owner (one `poteto-agent` per ticket), the Orchestrate sub-coordinator, the Autopilot-full and Autopilot-stack owners, and a Ship to green Builder whose checkpoint names three or more workstreams. Every other `task` stays `Agent`.
+- These spawns become linked sub sessions: the Ship to green batch owner (one `poteto-agent` per ticket), the Autopilot-full and Autopilot-stack owners, and a Ship to green Builder whose checkpoint names three or more workstreams. Every other `task` stays `Agent`.
 - Call `start_session` with `context: "fresh"`, `name` = the unit id, `model` and `effort` from the routing table, `use_worktree: true` for write work, `wake_when_done: true`. `prompt` = the playbook's brief verbatim, the pstack root `{{PSTACK_ROOT}}`, and "Read `{{PSTACK_ROOT}}/skills/poteto-mode/SKILL.md` in full first". `background` = the standing orders.
-- `initiation: "user_asked"` when the user's request runs a batch, an orchestrate program, or an autopilot queue. For a heavy Builder the user did not ask to split, `"own_initiative"`; if the user does not start it, run it as `Agent`.
+- `initiation: "user_asked"` when the user's request runs a batch or an autopilot queue. For a heavy Builder the user did not ask to split, `"own_initiative"`; if the user does not start it, run it as `Agent`.
 - The session ends its turn with the playbook's status report as its final message. A report over 400 characters also goes to `.pstack/sessions/<run>/<name>.md` in its worktree, because the wake event quotes only the first 400.
 - `agent://<id>` for an owner → `SendMessage` to its `local_` id. `hub wait` on owners → the side-session event the app sends when they end their turn. Reconcile with `mcp__ccd_session_mgmt__list_sessions` `{"linked": true}`. Never poll.
 - `start_session` takes no agent type, and it silently caps `model` and `effort` at this session's. For a `high` row when you run at `medium`, start the session with `prompt` "Reply READY and end your turn.", raise it with `mcp__ccd_session_mgmt__set_session_effort` (`high` applies from its next turn; you cannot raise your own), check it with `mcp__ccd_session_mgmt__get_session`, then send the brief with `SendMessage` to its `local_` id.
@@ -40,13 +40,13 @@ Score each unit from what you already hold: the intake stamp's `type=`, the Buil
 |---|---|---|---|---|
 | S1 | sub session | `sonnet` | medium | Stamped spec; type `bug`, `enhancement`, `docs`, `tokens`, `tooling`; one or two workstreams; no risk flag. Or mostly terminal, CI, or script work |
 | S2 | sub session | `sonnet` | high | S1 with three or more workstreams; `refactor` with a stamped spec and tests; failed once on S1 |
-| S3 | sub session | `opus` | medium | `rebuild`, `component`, `spike`; any risk flag; no verified stamp; Orchestrate sub-coordinator; failed once on S2 |
+| S3 | sub session | `opus` | medium | `rebuild`, `component`, `spike`; any risk flag; no verified stamp; failed once on S2 |
 | S4 | sub session | `opus` | high | S3 with three or more workstreams; failed once on S3 |
-| A1 | `pstack:pstack-watch`, `Explore`, or `pstack:pstack-code` with `model: "haiku"` | `haiku` | medium | Watching a PR, reading CI logs, locating code, reading docs, `how` explorers, the ticket-intake scout |
+| A1 | `pstack:pstack-watch`, `Explore`, or `pstack:pstack-code` with `model: "haiku"` | `haiku` | medium | Watching a PR, reading CI logs, locating code, reading docs, the ticket-intake scout |
 | A2 | `pstack:pstack-code` with `model: "haiku"` | `haiku` | medium | One-file mechanical edit of type `docs` or `tokens`; applying a codemod or script someone wrote |
-| A3 | `pstack:pstack-code`, `pstack:pstack-tooling` | `sonnet` | medium | Default for code: Builder workers, swarm workers and lanes, Fixer, Triager, `why` investigators, `how` synthesizer, reflect tooling; failed once on A2 |
-| A4 | `pstack:pstack-judgment` | `opus` | high | Hardest changes (concurrency, security, cross-cutting design), `how` explainer, `why` synthesizer, reflect judgment and divergent, arena cross-judge; failed once on A3 |
-| P | `pstack:pstack-panel-1` to `-4` | as set per file | medium | `interrogate`, `arena`, `architect` reviewers. Keep the four models different |
+| A3 | `pstack:pstack-code`, `pstack:pstack-tooling` | `sonnet` | medium | Default for code: Builder workers, swarm workers and lanes, Fixer, Triager, `recall` source investigators; failed once on A2 |
+| A4 | `pstack:pstack-judgment` | `opus` | high | Hardest changes (concurrency, security, cross-cutting design), the `how` explainer, arena cross-judge; failed once on A3 |
+| P | `pstack:pstack-panel-1` to `-4` | as set per file | medium | `interrogate` and `arena` reviewers. Keep the four models different |
 
 Never start a sub session on Haiku. Never pick Fable unless the user names it. A step that names a role agent keeps it; the row only sets `model`. On a failed verification, a second CI fix round on the same check, or a `blocked` report, respawn one step up the ladder Haiku medium → Sonnet medium → Sonnet high → Opus medium → Opus high, never more, and log the row and reason in the decision trail.
 
