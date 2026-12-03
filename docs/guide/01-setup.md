@@ -23,7 +23,7 @@ Run:
 /skill:setup-pstack
 ```
 
-[`/skill:setup-pstack`](../../skills/setup-pstack/SKILL.md) detects the models you have access to, asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. Answer the questions. It writes the eight `pstack-*` entries into `~/.omp/agent/config.yml`: a `modelRoles` key holding each role's model, and a `task.agentModelOverrides` entry pointing the role agent at it. Both are what every pstack skill reads.
+[`/skill:setup-pstack`](../../skills/setup-pstack/SKILL.md) detects the models you have access to, asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. Answer the questions. It writes the seven `pstack-*` entries into `~/.omp/agent/config.yml`: a `modelRoles` key holding each role's model, and a `task.agentModelOverrides` entry pointing the role agent at it. Both are what every pstack skill reads.
 
 The defaults are the same as the `large` budget: every role except `pstack-watch` at `xhigh` reasoning. No role runs above `xhigh`. `medium` lowers each role one level and `small` lowers it two, and both spend fewer tokens.
 

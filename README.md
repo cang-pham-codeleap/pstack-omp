@@ -41,7 +41,7 @@ two steps:
 
 new here? the [pstack guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification and overnight runs. stuck, or unsure which skill fits? ask [`/skill:poteto-help`](./skills/poteto-help/SKILL.md).
 
-that's it. the other skills are situational; the mode skill uses them for you as needed. out of the box the mode splits work by role: code delegates (feature, refactoring, bug fix, perf, hillclimb) spawn `pstack-code`, while the hardest changes, prose, and judgment spawn `pstack-judgment`. review panels fan out one `pstack-panel-1` through `pstack-panel-4` agent per configured entry. each role's model comes from the eight `pstack-*` entries in `~/.omp/agent/config.yml`, and runs on your session model until you point it elsewhere. [`/skill:setup-pstack`](./skills/setup-pstack/SKILL.md) changes any of it.
+that's it. the other skills are situational; the mode skill uses them for you as needed. out of the box the mode splits work by role: code delegates (feature, refactoring, bug fix, perf, hillclimb) spawn `pstack-code`, while the hardest changes, prose, and judgment spawn `pstack-judgment`. review panels fan out one `pstack-panel-1` through `pstack-panel-4` agent per configured entry. each role's model comes from the seven `pstack-*` entries in `~/.omp/agent/config.yml`, and runs on your session model until you point it elsewhere. [`/skill:setup-pstack`](./skills/setup-pstack/SKILL.md) changes any of it.
 
 ## usage
 
@@ -137,7 +137,7 @@ the full rules and playbooks live in [`skills/poteto-mode/SKILL.md`](./skills/po
 | [`/skill:swarm`](./skills/swarm/SKILL.md) | you want N parallel workers across different slices or races, then one aggregated report. |
 | [`/skill:interrogate`](./skills/interrogate/SKILL.md) | you have a diff and want different models to try to break it, keeping only findings a run proves. |
 | [`/skill:automate-me`](./skills/automate-me/SKILL.md) | you want your own `-mode` skill, drafted from how you've actually worked. |
-| [`/skill:setup-pstack`](./skills/setup-pstack/SKILL.md) | you want to pick which models pstack uses per role. probes what this machine can spawn and merges the eight `pstack-code`, `pstack-judgment`, `pstack-tooling`, `pstack-panel-1..4`, and `pstack-watch` entries into `~/.omp/agent/config.yml`'s `modelRoles` and `task.agentModelOverrides`, leaving every other key untouched. on a GitHub repo it offers a `/review` workflow that reviews and approves PRs. |
+| [`/skill:setup-pstack`](./skills/setup-pstack/SKILL.md) | you want to pick which models pstack uses per role. probes what this machine can spawn and merges the seven `pstack-code`, `pstack-judgment`, `pstack-panel-1..4`, and `pstack-watch` entries into `~/.omp/agent/config.yml`'s `modelRoles` and `task.agentModelOverrides`, leaving every other key untouched. on a GitHub repo it offers a `/review` workflow that reviews and approves PRs. |
 | [`/skill:reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
 | [`/skill:correct`](./skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
 | [`/skill:lessons`](./skills/lessons/SKILL.md) | you want to see, vote on, or retire what agents learned across sessions: verified bug root causes and the gaps users corrected during ticket intake. off until you turn it on in `setup-pstack`'s first question round, where you also choose whether project lessons stay local or get committed. |
@@ -214,7 +214,7 @@ help:              /skill:poteto-help which skill should i use to review this br
 
 [`/skill:poteto-mode`](./skills/poteto-mode/SKILL.md) runs in the chat that receives it. that chat owns the playbook, the todo list, and every subagent spawn.
 
-pstack also ships a subagent that wraps delegates spawned during a run. spawn it from that chat with the `task` tool as [`agent: "poteto-agent"`](./agents/poteto-agent.md). it reads `poteto-mode` in full, including its inline principles index, before doing any work. reach for it when a step names no agent, with a fresh one per task. the eight `pstack-*` role agents are model carriers and don't read the skill, so a step that names one carries the scope its delegate needs.
+pstack also ships a subagent that wraps delegates spawned during a run. spawn it from that chat with the `task` tool as [`agent: "poteto-agent"`](./agents/poteto-agent.md). it reads `poteto-mode` in full, including its inline principles index, before doing any work. reach for it when a step names no agent, with a fresh one per task. the seven `pstack-*` role agents are model carriers and don't read the skill, so a step that names one carries the scope its delegate needs.
 
 [`/skill:poteto-mode`](./skills/poteto-mode/SKILL.md) and [`agent: "poteto-agent"`](./agents/poteto-agent.md) route through the same wrapper.
 
@@ -276,7 +276,7 @@ omp already has a great plan mode which works great with pstack. but personally,
 
 type [`/skill:automate-me`](./skills/automate-me/SKILL.md). it mines your recent transcripts, drafts a `<your-name>-mode` skill from how you've actually worked, and routes through pstack underneath. you keep pstack as the base and end up with your own routing skill alongside `poteto-mode`.
 
-models are configurable too. type [`/skill:setup-pstack`](./skills/setup-pstack/SKILL.md). it probes the models this machine can actually spawn and maps each role (code, judgment, tooling, the review panels, the PR watcher) to one, writing the eight `pstack-*` entries into `~/.omp/agent/config.yml` without touching your other keys. a role runs on your session model until you set it, so you override only what you want.
+models are configurable too. type [`/skill:setup-pstack`](./skills/setup-pstack/SKILL.md). it probes the models this machine can actually spawn and maps each role (code, judgment, the review panels, the PR watcher) to one, writing the seven `pstack-*` entries into `~/.omp/agent/config.yml` without touching your other keys. a role runs on your session model until you set it, so you override only what you want.
 
 ## license
 

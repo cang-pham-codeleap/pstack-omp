@@ -44,7 +44,7 @@ Score each unit from what you already hold: the intake stamp's `type=`, the Buil
 | S4 | sub session | `opus` | high | S3 with three or more workstreams; failed once on S3 |
 | A1 | `pstack:pstack-watch`, `Explore`, or `pstack:pstack-code` with `model: "haiku"` | `haiku` | medium | Watching a PR, reading CI logs, locating code, reading docs, the ticket-intake scout |
 | A2 | `pstack:pstack-code` with `model: "haiku"` | `haiku` | medium | One-file mechanical edit of type `docs` or `tokens`; applying a codemod or script someone wrote |
-| A3 | `pstack:pstack-code`, `pstack:pstack-tooling` | `sonnet` | medium | Default for code: Builder workers, swarm workers and lanes, Fixer, Triager, `recall` source investigators; failed once on A2 |
+| A3 | `pstack:pstack-code` | `sonnet` | medium | Default for code: Builder workers, swarm workers and lanes, Fixer, Triager, `recall` source investigators; failed once on A2 |
 | A4 | `pstack:pstack-judgment` | `opus` | high | Hardest changes (concurrency, security, cross-cutting design), the `how` explainer, arena cross-judge; failed once on A3 |
 | P | `pstack:pstack-panel-1` to `-4` | as set per file | medium | `interrogate` and `arena` reviewers. Keep the four models different |
 

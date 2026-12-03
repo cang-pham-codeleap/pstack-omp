@@ -5,7 +5,7 @@ description: Configure which models pstack's role agents use and at what reasoni
 
 # Setup pstack
 
-Write the eight `pstack-*` entries into one config file: a `modelRoles` key holding the concrete selector, and a `task.agentModelOverrides` entry pointing the role agent at it. Those two keys decide which model each pstack worker runs on. Step 3(a) asks whether that file is the project's `.omp/config.yml` or the global `~/.omp/agent/config.yml`; the project file only affects this repo, the global file affects every project on this machine.
+Write the seven `pstack-*` entries into one config file: a `modelRoles` key holding the concrete selector, and a `task.agentModelOverrides` entry pointing the role agent at it. Those two keys decide which model each pstack worker runs on. Step 3(a) asks whether that file is the project's `.omp/config.yml` or the global `~/.omp/agent/config.yml`; the project file only affects this repo, the global file affects every project on this machine.
 
 ## Steps
 
@@ -72,16 +72,16 @@ Every selector written must have passed step 1's probe, suffix included. Write a
 
 ### 5. Write the roles
 
-Read the file step 3(a) chose, the project's `.omp/config.yml` or the global `~/.omp/agent/config.yml`, replace the eight `modelRoles.pstack-*` keys and the eight `task.agentModelOverrides` entries named `pstack-*`, and write the file back. Create the file, and the `.omp/` directory, if the project scope was chosen and neither exists yet.
+Read the file step 3(a) chose, the project's `.omp/config.yml` or the global `~/.omp/agent/config.yml`, replace the seven `modelRoles.pstack-*` keys and the seven `task.agentModelOverrides` entries named `pstack-*`, delete a leftover `pstack-tooling` key and override entry from an older setup, and write the file back. Create the file, and the `.omp/` directory, if the project scope was chosen and neither exists yet.
 
-Your write set is exactly those sixteen values, plus `memory.backend: local` and `autolearn.enabled: true` only when the user said `yes` in step 3(d) and (c) is not `off`. Everything else is out of scope, including anything that looks like it ought to be tidy:
+Your write set is exactly those fourteen values and the `pstack-tooling` cleanup, plus `memory.backend: local` and `autolearn.enabled: true` only when the user said `yes` in step 3(d) and (c) is not `off`. Everything else is out of scope, including anything that looks like it ought to be tidy:
 
 - Other `modelRoles` keys (`advisor`, `task`, `smol`, …) keep their values.
-- Other `agentModelOverrides` entries (`project-advisor`, …) keep theirs. Merge into the existing map, leave every sibling entry alone, and if `task.agentModelOverrides` is absent, create it holding the eight pstack entries and nothing more.
+- Other `agentModelOverrides` entries (`project-advisor`, …) keep theirs. Merge into the existing map, leave every sibling entry alone, and if `task.agentModelOverrides` is absent, create it holding the seven pstack entries and nothing more.
 - Every other top-level block (`providers`, `theme`, `task.eager`, `compaction`, `retry`, …) is untouched, formatting and key order included. Don't reorder, re-indent, or normalize the file.
-- Never copy a selector into an override entry for some *other* agent, and never add a `pstack-*` key beyond the eight.
+- Never copy a selector into an override entry for some *other* agent, and never add a `pstack-*` key beyond the seven.
 
-Re-runs stay idempotent because you rewrite the same sixteen values.
+Re-runs stay idempotent because you rewrite the same fourteen values.
 
 Both blocks are needed. An agent installed from a marketplace does not get its frontmatter `model` applied, so the settings-level override is what actually routes it, and its alias resolves through `modelRoles`. That keeps each concrete selector in exactly one place.
 
@@ -91,7 +91,6 @@ modelRoles:
   # pstack budget: large (xhigh)
   pstack-code: <selector>:xhigh
   pstack-judgment: <selector>:xhigh
-  pstack-tooling: <selector>:xhigh
   pstack-panel-1: <selector>:xhigh
   pstack-panel-2: <selector>:xhigh
   pstack-panel-3: <selector>:xhigh
@@ -102,7 +101,6 @@ task:
   agentModelOverrides:
     pstack-code: "@pstack-code"
     pstack-judgment: "@pstack-judgment"
-    pstack-tooling: "@pstack-tooling"
     pstack-panel-1: "@pstack-panel-1"
     pstack-panel-2: "@pstack-panel-2"
     pstack-panel-3: "@pstack-panel-3"
@@ -120,7 +118,6 @@ Role intents:
 
 - `pstack-code`: your fastest strong code model. Serves feature, refactoring, bug-fix, perf-issue, and hillclimb work, swarm workers, and recall investigators.
 - `pstack-judgment`: your strongest reasoning model. Serves judgment and prose, the hardest tasks, the how explain pass, and arena cross-judges.
-- `pstack-tooling`: a strong model from a different family than judgment. Serves work that wants a second family's view, where it sees different problems.
 - `pstack-panel-1` … `pstack-panel-4`: review-panel seats. Serve arena runners and interrogate reviewers, one agent per entry.
 - `pstack-watch`: your cheapest fast model that can run shell (haiku-class), at `medium` (or `low`) thinking regardless of budget. Serves the PR watcher: it runs the watch script, reads CI logs, and returns short status reports.
 
